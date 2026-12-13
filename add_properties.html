@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Property</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.0.0/dist/tailwind.min.css" rel="stylesheet">
+  <script>
+    async function addProperty(event) {
+      event.preventDefault();
+
+      // Check for token
+      const token = localStorage.getItem('token');
+      if (!token) {
+        alert('Please log in to add a property.');
+        window.location.href = '/login.html';
+        return;
+      }
+
+      // Collect form data
+      const propertyData = {
+        name: document.getElementById('name').value,
+        city: document.getElementById('city').value,
+        place: document.getElementById('place').value,
+        state: document.getElementById('state').value,
+        pin: document.getElementById('pin').value,
+        type: document.getElementById('type').value,
+        gym: document.getElementById('gym').checked ? 1 : 0,
+        pool: document.getElementById('pool').checked ? 1 : 0,
+        parking: document.getElementById('parking').checked ? 1 : 0,
+        wifi: document.getElementById('wifi').checked ? 1 : 0,
+        farming: document.getElementById('farming').checked ? 1 : 0,
+        pet_friendly: document.getElementById('pet_friendly').checked ? 1 : 0
+      };
+
+      // Debugging logs
+      console.log('Property Data:', propertyData);
+      console.log('Token:', token);
+      const endpoint = `${window.location.origin}/api/property/add`; // Ensure correct base URL
+      console.log('Endpoint:', endpoint);
+
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify(propertyData)
+        });
+
+        const result = await response.json();
+        console.log('Response:', response.status, result);
+
+        if (response.ok) {
+          alert('Property added successfully!');
+          document.getElementById('add-property-form').reset();
+          window.location.href = '/properties.html';
+        } else {
+          alert(`Server Error: ${result.message || 'Unknown error'}`);
+        }
+      } catch (error) {
+        console.error('Network Error Details:', error);
+        console.error('Error Name:', error.name);
+        console.error('Error Message:', error.message);
+        alert('Network error. Please check your connection, server status, or CORS settings.');
+      }
+    }
+  </script>
+</head>
+<body class="bg-gray-100">
+  <div class="max-w-4xl mx-auto p-8 bg-white rounded-lg shadow-lg mt-10">
+    <h1 class="text-3xl font-semibold text-center text-gray-700 mb-6">Add Your Property</h1>
+    <form id="add-property-form" onsubmit="addProperty(event)">
+      <!-- Property Name -->
+      <div class="mb-4">
+        <label for="name" class="block text-sm font-medium text-gray-700">Property Name</label>
+        <input type="text" id="name" name="name" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" required>
+      </div>
+      <!-- City -->
+      <div class="mb-4">
+        <label for="city" class="block text-sm font-medium text-gray-700">City</label>
+        <input type="text" id="city" name="city" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" required>
+      </div>
+      <!-- Place -->
+      <div class="mb-4">
+        <label for="place" class="block text-sm font-medium text-gray-700">Place</label>
+        <input type="text" id="place" name="place" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" required>
+      </div>
+      <!-- State -->
+      <div class="mb-4">
+        <label for="state" class="block text-sm font-medium text-gray-700">State</label>
+        <input type="text" id="state" name="state" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" required>
+      </div>
+      <!-- PIN Code -->
+      <div class="mb-4">
+        <label for="pin" class="block text-sm font-medium text-gray-700">PIN Code</label>
+        <input type="text" id="pin" name="pin" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" required>
+      </div>
+      <!-- Property Type -->
+      <div class="mb-4">
+        <label for="type" class="block text-sm font-medium text-gray-700">Property Type</label>
+        <select id="type" name="type" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" required>
+          <option value="house">House</option>
+          <option value="villa">Villa</option>
+          <option value="apartment">Apartment</option>
+          <option value="studio">Studio</option>
+          <option value="farmhouse">Farmhouse</option>
+        </select>
+      </div>
+      <!-- Property Features (Checkboxes) -->
+      <div class="mb-6">
+        <label class="block text-sm font-medium text-gray-700">Features</label>
+        <div class="space-y-2">
+          <div class="flex items-center">
+            <input type="checkbox" id="gym" name="gym" class="mr-2">
+            <label for="gym" class="text-sm">Gym</label>
+          </div>
+          <div class="flex items-center">
+            <input type="checkbox" id="pool" name="pool" class="mr-2">
+            <label for="pool" class="text-sm">Pool</label>
+          </div>
+          <div class="flex items-center">
+            <input type="checkbox" id="parking" name="parking" class="mr-2">
+            <label for="parking" class="text-sm">Parking</label>
+          </div>
+          <div class="flex items-center">
+            <input type="checkbox" id="wifi" name="wifi" class="mr-2">
+            <label for="wifi" class="text-sm">Wi-Fi</label>
+          </div>
+          <div class="flex items-center">
+            <input type="checkbox" id="farming" name="farming" class="mr-2">
+            <label for="farming" class="text-sm">Farming</label>
+          </div>
+          <div class="flex items-center">
+            <input type="checkbox" id="pet_friendly" name="pet_friendly" class="mr-2">
+            <label for="pet_friendly" class="text-sm">Pet Friendly</label>
+          </div>
+        </div>
+      </div>
+      <!-- Submit Button -->
+      <div class="mb-4">
+        <button type="submit" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">Add Property</button>
+      </div>
+    </form>
+  </div>
+</body>
+</html>

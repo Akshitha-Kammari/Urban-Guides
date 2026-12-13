@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Urban Guides – Your City Companion</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap"
+        rel="stylesheet"/>
+
+  <style>
+    /* ---------- Animations ---------- */
+    @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+    @keyframes slideInUp { from{transform:translateY(50px);opacity:0} to{transform:translateY(0);opacity:1} }
+    @keyframes pulse {
+      0%{transform:scale(1);box-shadow:0 0 0 0 rgba(79,70,229,.7)}
+      70%{transform:scale(1.05);box-shadow:0 0 0 10px rgba(79,70,229,0)}
+      100%{transform:scale(1);box-shadow:0 0 0 0 rgba(79,70,229,0)}
+    }
+    .animate-fade-in{animation:fadeIn 1s ease-out forwards}
+    .animate-slide-in{animation:slideInUp .8s ease-out forwards}
+    .animate-pulse{animation:pulse 2s infinite}
+    /* Gradient border utility */
+    .gradient-border::before{
+      content:'';position:absolute;inset:-2px;
+      background:linear-gradient(45deg,#4f46e5,#06b6d4);border-radius:1rem;z-index:-1
+    }
+  </style>
+</head>
+
+<body class="bg-gray-100 text-gray-800 font-poppins antialiased">
+
+<!-- ========== Header / Navbar ========== -->
+<header class="bg-white shadow-lg sticky top-0 z-50">
+  <nav class="max-w-screen-xl mx-auto px-6 py-5 flex justify-between items-center">
+    <!-- Logo -->
+    <h1 class="text-3xl font-bold text-indigo-600 animate-fade-in">Urban Guides</h1>
+
+    <!-- Desktop links -->
+    <ul class="hidden md:flex space-x-6 text-lg items-center">
+      <li><a class="nav-link" href="#home">Home</a></li>
+      <li><a class="nav-link" href="#services">Services</a></li>
+      <li><a class="nav-link" href="#about">About</a></li>
+      <li><a class="nav-link" href="#contact">Contact</a></li>
+
+      <li><a href="signin.html"
+             class="bg-indigo-600 text-white px-4 py-2 rounded-full shadow-md hover:bg-indigo-700 transition">Sign In</a></li>
+      <li><a href="signup.html"
+             class="bg-white text-indigo-600 border border-indigo-600 px-4 py-2 rounded-full shadow-md hover:bg-indigo-100 transition">Sign Up</a></li>
+    </ul>
+
+    <!-- Hamburger -->
+    <div class="hamburger md:hidden cursor-pointer flex flex-col justify-center">
+      <span class="block w-6 h-0.5 bg-indigo-600 mb-1.5"></span>
+      <span class="block w-6 h-0.5 bg-indigo-600 mb-1.5"></span>
+      <span class="block w-6 h-0.5 bg-indigo-600"></span>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <ul class="mobile-nav-links hidden flex-col bg-white shadow-lg p-6 space-y-4 md:hidden">
+    <li><a class="nav-link" href="#home">Home</a></li>
+    <li><a class="nav-link" href="#services">Services</a></li>
+    <li><a class="nav-link" href="#about">About</a></li>
+    <li><a class="nav-link" href="#contact">Contact</a></li>
+    <li><a class="text-indigo-600" href="signin.html">Sign In</a></li>
+    <li><a class="text-indigo-600" href="signup.html">Sign Up</a></li>
+  </ul>
+</header>
+
+<!-- ========== Hero ========== -->
+<section id="home" class="relative bg-gradient-to-r from-indigo-600 to-cyan-500 text-white text-center py-24">
+  <div class="absolute inset-0 opacity-10 bg-cover"
+       style="background-image:url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1350&q=80')">
+  </div>
+
+  <div class="relative z-10 max-w-screen-lg mx-auto px-4">
+    <h2 class="text-4xl md:text-6xl font-bold mb-6 leading-tight animate-slide-in">
+      Discover Your New City
+    </h2>
+    <p class="text-xl md:text-2xl mb-8 animate-slide-in" style="animation-delay:.2s">
+      Seamlessly find accommodations, dining & essential services
+    </p>
+    <a href="signup.html"
+       class="bg-white text-indigo-600 py-3 px-8 rounded-full font-semibold text-lg shadow-lg hover:bg-indigo-100 transition animate-pulse">
+       Explore
+    </a>
+  </div>
+</section>
+
+<!-- ========== Services ========== -->
+<section id="services" class="py-20 bg-gray-50">
+  <h2 class="text-4xl font-bold text-center text-gray-800 mb-12 animate-slide-in">Explore Our Services</h2>
+  <div class="max-w-screen-lg mx-auto grid gap-8 px-4 sm:grid-cols-2 lg:grid-cols-3">
+    <!-- Card -->
+    <div class="relative gradient-border bg-white p-8 rounded-xl shadow-lg text-center hover:scale-105 transition">
+      <i class="fas fa-home text-5xl text-indigo-600 mb-4"></i>
+      <h3 class="text-2xl font-semibold mb-2">Accommodation</h3>
+      <p class="text-gray-600">Find verified homes tailored to your budget.</p>
+    </div>
+    <div class="relative gradient-border bg-white p-8 rounded-xl shadow-lg text-center hover:scale-105 transition">
+      <i class="fas fa-utensils text-5xl text-indigo-600 mb-4"></i>
+    
+      <h3 class="text-2xl font-semibold mb-2">Restaurants</h3>
+      <p class="text-gray-600">Explore dining options for every taste.</p>
+    
+    </div>
+    <div class="relative gradient-border bg-white p-8 rounded-xl shadow-lg text-center hover:scale-105 transition">
+      <i class="fas fa-hospital text-5xl text-indigo-600 mb-4"></i>
+      
+      <h3 class="text-2xl font-semibold mb-2">Emergency</h3>
+      <p class="text-gray-600">Hospitals, pharmacies & police at a glance.</p>
+    
+    </div>
+  </div>
+</section>
+
+<!-- ========== About ========== -->
+<section id="about" class="py-20 bg-gray-100">
+  <div class="max-w-screen-lg mx-auto px-4 text-center">
+    <h2 class="text-4xl font-bold text-gray-800 mb-6">About Urban Guides</h2>
+    <p class="text-lg text-gray-600 leading-relaxed">
+      We empower newcomers to thrive in their city with trusted information
+      on accommodation, dining, and essential services.
+    </p>
+  </div>
+</section>
+
+<!-- ========== Contact ========== -->
+<section id="contact" class="py-20 bg-gray-50">
+  <h2 class="text-4xl font-bold text-center text-gray-800 mb-12">Get in Touch</h2>
+  <div class="max-w-md mx-auto p-8 bg-white rounded-xl shadow-lg">
+    <input placeholder="Name" class="w-full p-4 mb-4 border rounded-lg" required />
+    <input type="email" placeholder="Email" class="w-full p-4 mb-4 border rounded-lg" required />
+    <textarea placeholder="Message" rows="5" class="w-full p-4 mb-4 border rounded-lg" required></textarea>
+    <button class="w-full bg-indigo-600 text-white py-3 rounded-lg hover:bg-indigo-700 transition">
+      Send Message
+    </button>
+  </div>
+</section>
+
+<!-- ========== Footer ========== -->
+<footer class="bg-gradient-to-r from-indigo-600 to-cyan-500 text-white py-12">
+  <div class="max-w-screen-xl mx-auto px-4 grid gap-8 md:grid-cols-3">
+    <div><h3 class="text-2xl font-semibold mb-4">Urban Guides</h3>
+        <p>Your trusted city companion</p></div>
+    <div><h3 class="text-2xl font-semibold mb-4">Quick Links</h3>
+      <ul class="space-y-2">
+        <li><a class="footer-link" href="#home">Home</a></li>
+        <li><a class="footer-link" href="#services">Services</a></li>
+        <li><a class="footer-link" href="#about">About</a></li>
+        <li><a class="footer-link" href="#contact">Contact</a></li>
+      </ul></div>
+    <div><h3 class="text-2xl font-semibold mb-4">Connect</h3>
+      <div class="flex space-x-4">
+        <a href="#" class="hover:text-cyan-300"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="hover:text-cyan-300"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="hover:text-cyan-300"><i class="fab fa-instagram"></i></a>
+      </div></div>
+  </div>
+  <p class="text-center mt-8 text-gray-200">© 2025 Urban Guides. All rights reserved.</p>
+</footer>
+
+<!-- ========== JS ========== -->
+<script>
+  /* Hamburger toggle */
+  const hamburger=document.querySelector('.hamburger');
+  const mobileMenu=document.querySelector('.mobile-nav-links');
+  hamburger.addEventListener('click',()=>{
+    mobileMenu.classList.toggle('hidden');
+    hamburger.classList.toggle('active');
+    const bars=hamburger.children;
+    if(hamburger.classList.contains('active')){
+      bars[0].style.transform='rotate(45deg) translate(5px,5px)';
+      bars[1].style.opacity='0';
+      bars[2].style.transform='rotate(-45deg) translate(7px,-7px)';
+    }else{
+      bars[0].style.transform=bars[2].style.transform='none';
+      bars[1].style.opacity='1';
+    }
+  });
+
+  /* Smooth‑scroll */
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',e=>{
+      e.preventDefault();
+      document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'});
+      if(!mobileMenu.classList.contains('hidden')) mobileMenu.classList.add('hidden');
+    });
+  });
+</script>
+</body>
+</html>

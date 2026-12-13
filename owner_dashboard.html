@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Owner Dashboard – Urban Guides</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+    @keyframes slideInUp { from{transform:translateY(50px);opacity:0} to{transform:translateY(0);opacity:1} }
+    @keyframes pulse {
+      0%{transform:scale(1);box-shadow:0 0 0 0 rgba(79,70,229,.7)}
+      70%{transform:scale(1.05);box-shadow:0 0 0 10px rgba(79,70,229,0)}
+      100%{transform:scale(1);box-shadow:0 0 0 0 rgba(79,70,229,0)}
+    }
+    .animate-fade-in{animation:fadeIn 1s ease-out forwards}
+    .animate-slide-in{animation:slideInUp .8s ease-out forwards}
+    .animate-pulse{animation:pulse 2s infinite}
+    .gradient-border::before{
+      content:'';position:absolute;inset:-2px;
+      background:linear-gradient(45deg,#4f46e5,#06b6d4);border-radius:1rem;z-index:-1
+    }
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-800 font-poppins antialiased">
+  <header class="bg-white shadow-lg sticky top-0 z-50">
+    <nav class="max-w-screen-xl mx-auto px-6 py-5 flex justify-between items-center">
+      <h1 class="text-3xl font-bold text-indigo-600 animate-fade-in">Urban Guides</h1>
+      <ul class="hidden md:flex space-x-6 text-lg items-center">
+        <li><a class="nav-link" href="index.html">Home</a></li>
+        <li><a class="nav-link" href="index.html#services">Services</a></li>
+        <li><a class="nav-link" href="index.html#about">About</a></li>
+        <li><a class="nav-link" href="index.html#contact">Contact</a></li>
+        <li><button id="logout" class="bg-indigo-600 text-white px-4 py-2 rounded-full shadow-md hover:bg-indigo-700 transition">Logout</button></li>
+      </ul>
+      <div class="hamburger md:hidden cursor-pointer flex flex-col justify-center">
+        <span class="block w-6 h-0.5 bg-indigo-600 mb-1.5"></span>
+        <span class="block w-6 h-0.5 bg-indigo-600 mb-1.5"></span>
+        <span class="block w-6 h-0.5 bg-indigo-600"></span>
+      </div>
+    </nav>
+    <ul class="mobile-nav-links hidden flex-col bg-white shadow-lg p-6 space-y-4 md:hidden">
+      <li><a class="nav-link" href="index.html">Home</a></li>
+      <li><a class="nav-link" href="index.html#services">Services</a></li>
+      <li><a class="nav-link" href="index.html#about">About</a></li>
+      <li><a class="nav-link" href="index.html#contact">Contact</a></li>
+      <li><button id="mobile-logout" class="text-indigo-600">Logout</button></li>
+    </ul>
+  </header>
+
+  <section class="py-20 bg-gray-50">
+    <h2 class="text-4xl font-bold text-center text-gray-800 mb-12 animate-slide-in">Owner Dashboard</h2>
+    <div class="max-w-screen-lg mx-auto px-4 text-center">
+      <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1350&q=80" alt="Property" class="w-full h-64 object-cover rounded-xl mb-8 animate-fade-in">
+      <a href="add_properties.html" class="bg-indigo-600 text-white py-3 px-8 rounded-full font-semibold text-lg shadow-lg hover:bg-indigo-700 transition animate-pulse">Add Property</a>
+    </div>
+  </section>
+
+  <footer class="bg-gradient-to-r from-indigo-600 to-cyan-500 text-white py-12">
+    <div class="max-w-screen-xl mx-auto px-4 grid gap-8 md:grid-cols-3">
+      <div><h3 class="text-2xl font-semibold mb-4">Urban Guides</h3><p>Your trusted city companion</p></div>
+      <div><h3 class="text-2xl font-semibold mb-4">Quick Links</h3>
+        <ul class="space-y-2">
+          <li><a class="footer-link" href="index.html">Home</a></li>
+          <li><a class="footer-link" href="index.html#services">Services</a></li>
+          <li><a class="footer-link" href="index.html#about">About</a></li>
+          <li><a class="footer-link" href="index.html#contact">Contact</a></li>
+        </ul></div>
+      <div><h3 class="text-2xl font-semibold mb-4">Connect</h3>
+        <div class="flex space-x-4">
+          <a href="#" class="hover:text-cyan-300"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="hover:text-cyan-300"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="hover:text-cyan-300"><i class="fab fa-instagram"></i></a>
+        </div></div>
+    </div>
+    <p class="text-center mt-8 text-gray-200">© 2025 Urban Guides. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const hamburger = document.querySelector('.hamburger');
+    const mobileMenu = document.querySelector('.mobile-nav-links');
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      hamburger.classList.toggle('active');
+      const bars = hamburger.children;
+      if (hamburger.classList.contains('active')) {
+        bars[0].style.transform = 'rotate(45deg) translate(5px,5px)';
+        bars[1].style.opacity = '0';
+        bars[2].style.transform = 'rotate(-45deg) translate(7px,-7px)';
+      } else {
+        bars[0].style.transform = bars[2].style.transform = 'none';
+        bars[1].style.opacity = '1';
+      }
+    });
+
+    function logout() {
+      localStorage.removeItem('token');
+      window.location.href = 'index.html';
+    }
+
+    document.getElementById('logout').addEventListener('click', logout);
+    document.getElementById('mobile-logout').addEventListener('click', logout);
+
+    // Check if user is logged in
+    if (!localStorage.getItem('token')) {
+      alert('Please sign in to access the dashboard');
+      window.location.href = 'signin.html';
+    }
+  </script>
+</body>
+</html>
